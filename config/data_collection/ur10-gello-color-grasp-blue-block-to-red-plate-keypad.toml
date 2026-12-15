@@ -1,0 +1,32 @@
+schema_version = 1
+kind = "data_collection"
+include = ["../common/ur10-collection.toml"]
+
+[manager]
+managed_dataset_root = "/mnt/sdb/datasets"
+startup_timeout_s = 90.0
+monitor_lan_url = "http://10.162.162.194:8768"
+monitor_local_url = "http://127.0.0.1:8768"
+
+[collector]
+profile = "color-grasp-blue-block-to-red-plate-keypad"
+task_prompts = ["Place the blue block on the red plate."]
+start_speech = ["蓝色方块放到红色盘子任务录制开始"]
+target_total_episodes = 50
+dataset_root = "/mnt/sdb/datasets/20261031-ur10-color-grasp-task2-real-gello-binary-gripper-15hz-v1/T02-I03-blue-block-to-red-plate"
+repo_id = "local/ur10-color-grasp-blue-block-to-red-plate-real-gello-15hz-v1"
+collector_script = "{repo_root}/scripts/collect_ur10_gello_four_balls.py"
+manifest_name = "gello_color_grasp_blue_block_to_red_plate_manifest.json"
+binary_gripper = true
+gripper_command_mode = "binary_gello_open_fraction"
+joint_mapping_mode = "relative_startup_offset"
+episode_gated_teleop = true
+capture_startup_pose_as_initial = false
+return_tcp_pose = [-0.10549222944716659, -0.8441038403223722, 0.4428036080419342, -0.17834359813635614, 3.0916529051101613, -0.34312966955496493]
+auto_reset_after_episode_end = true
+max_dropped_camera_lag = 2
+max_dropped_camera_fraction = 0.01
+max_dropped_action_lag = 2
+max_dropped_action_fraction = 0.01
+monitor_port = 8768
+safety_stats_path = "/mnt/sdb/datasets/20260825-ur10-pick-all-and-individual-to-basket-real-gello-15hz-v1/meta/stats.json"

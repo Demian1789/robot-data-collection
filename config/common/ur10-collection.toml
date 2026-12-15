@@ -1,0 +1,44 @@
+schema_version = 1
+kind = "common"
+
+[manager]
+python = "/home/syr/anaconda3/envs/pi05/bin/python"
+lerobot_root = "/home/syr/code/lerobot"
+managed_dataset_root = "/mnt/sda/syr/datasets"
+logs_dir = "{repo_root}/logs"
+alignment_script = "{repo_root}/scripts/align_ur10_to_gello.py"
+alignment_speed = 0.08
+alignment_acceleration = 0.08
+alignment_max_delta = 0.50
+stop_timeout_s = 30.0
+startup_timeout_s = 30.0
+poll_interval_s = 0.5
+ready_marker = "initial ramp complete; GELLO collection input active"
+monitor_lan_url = "http://10.162.162.194:8765"
+monitor_local_url = "http://127.0.0.1:8765"
+
+[collector]
+fps = 15
+control_hz = 25.0
+episode_time_s = 0.0
+controls = "keypad"
+joint_mapping_mode = "absolute_calibrated"
+episode_gated_teleop = false
+capture_startup_pose_as_initial = false
+return_tcp_pose = []
+auto_reset_after_episode_end = false
+keypad_device = "/dev/input/by-id/usb-STMicroelectronics_Keyboard_V71026_48F85F783838-event-kbd"
+master_camera = "third"
+follower_camera = "wrist"
+third_camera_serial = "243322071744"
+wrist_camera_serial = "013222073886"
+max_camera_lag_ms = 25.0
+max_action_lag_ms = 30.0
+camera_poll_interval_ms = 2.0
+async_save_queue_size = 1
+safety_stats_path = "/mnt/sda/syr/datasets/20260730-ur10-pick-all-objects-to-basket-real-targeted-mix-15hz-v1/meta/stats.json"
+safety_stat = "minmax"
+robot_host = "192.168.1.50"
+gripper_ip = "192.168.1.1"
+monitor_host = "0.0.0.0"
+monitor_port = 8765

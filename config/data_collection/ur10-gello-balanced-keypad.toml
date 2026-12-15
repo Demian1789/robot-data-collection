@@ -1,0 +1,33 @@
+schema_version = 1
+kind = "data_collection"
+include = ["../common/ur10-collection.toml"]
+
+[collector]
+profile = "balanced-keypad"
+task_prompts = [
+  "Pick up all objects on the table and place them into the basket.",
+  "Pick up the apple and place it into the basket.",
+  "Pick up the persimmon and place it into the basket.",
+  "Pick up the banana and place it into the basket.",
+  "Pick up the yellow cylinder and place it into the basket.",
+  "Pick up the ball of yarn and place it into the basket.",
+]
+start_speech = [
+  "全部物体录制开始",
+  "苹果录制开始",
+  "柿子录制开始",
+  "香蕉录制开始",
+  "黄色圆柱体录制开始",
+  "毛线球录制开始",
+]
+target_total_episodes = 110
+dataset_root = "/mnt/sda/syr/datasets/20260825-ur10-pick-all-and-individual-to-basket-real-gello-15hz-v1"
+repo_id = "local/ur10-pick-all-and-individual-balanced-real-gello-keypad-15hz-v1"
+collector_script = "{repo_root}/scripts/collect_ur10_gello_balanced_keypad.py"
+manifest_name = "gello_balanced_keypad_manifest.json"
+binary_gripper = false
+gripper_command_mode = "continuous_gello_open_fraction"
+max_dropped_camera_lag = 0
+max_dropped_camera_fraction = 0.0
+max_dropped_action_lag = 0
+max_dropped_action_fraction = 0.0

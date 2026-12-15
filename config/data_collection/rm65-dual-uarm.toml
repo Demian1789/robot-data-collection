@@ -1,0 +1,65 @@
+[paths]
+lerobot_root = "/home/ZGGY/2027cvprcode/lerobot"
+uarm_root = "third_party/uarm_rm65"
+
+[recording]
+root = "/mnt/sdb/datasets/rm65-dual-uarm-15hz-v1"
+repo_id = "local/rm65-dual-uarm-15hz-v1"
+task = "Use both arms to complete the manipulation task."
+fps = 15
+keypad_device = "/dev/input/by-id/usb-STMicroelectronics_Keyboard_V71026_48F85F783838-event-kbd"
+episode_time_s = 0.0
+max_capture_mb = 6144
+max_camera_lag_s = 0.025
+max_action_lag_s = 0.030
+
+[control]
+hz = 50.0
+state_hz = 25.0
+gripper_hz = 10.0
+max_step_deg = 0.5
+limit_margin_deg = 3.0
+tracking_error_deg = 8.0
+gripper_speed_per_s = 500.0
+startup_timeout_s = 20.0
+stale_after_s = 0.20
+max_pair_skew_s = 0.030
+max_state_age_s = 0.100
+max_gripper_age_s = 0.200
+initial_pose_tolerance_deg = 3.0
+
+[left]
+leader_port = "/dev/serial/by-id/usb-1a86_USB_Single_Serial_5B91027477-if00"
+robot_ip = "127.0.0.1"
+robot_port = 19081
+joint_signs = [-1, 1, 1, -1, -1, -1]
+signs_verified = true
+# Captured from the left RM65 actual joints on 2026-11-02; shared by both arms.
+initial_joints_deg = [0.745, -52.299, 123.719, -1.488, 35.366, -116.231]
+# Replace full-encoder placeholders with measured ID7 open/closed positions.
+gripper_calibrated = false
+leader_gripper_open = 0
+leader_gripper_closed = 4095
+robot_gripper_open = 0
+robot_gripper_closed = 1000
+
+[right]
+leader_port = "/dev/serial/by-id/usb-1a86_USB_Single_Serial_5B91027482-if00"
+# Unknown second follower endpoint: configure explicitly, never guess an IP.
+robot_ip = ""
+robot_port = 8080
+joint_signs = [-1, 1, 1, -1, -1, -1]
+signs_verified = false
+# Requested shared initial pose; right follower has not been positioned/verified.
+initial_joints_deg = [0.745, -52.299, 123.719, -1.488, 35.366, -116.231]
+gripper_calibrated = false
+leader_gripper_open = 0
+leader_gripper_closed = 4095
+robot_gripper_open = 0
+robot_gripper_closed = 1000
+
+[cameras]
+# Existing UR10 serials, provisionally reused. Verify physical placement.
+third = "243322071744"
+wrist_left = "013222073886"
+# Add wrist_right = "<serial>" when a third camera is installed.

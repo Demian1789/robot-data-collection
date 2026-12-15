@@ -1,0 +1,19 @@
+schema_version = 1
+kind = "data_collection"
+include = ["../common/ur10-collection.toml"]
+
+[collector]
+profile = "four-balls-then-apple-keypad"
+task_prompts = ["Put any four balls from the table into the basket, then put the apple into the basket."]
+start_speech = ["四个球加苹果任务录制开始"]
+target_total_episodes = 30
+dataset_root = "/mnt/sda/syr/datasets/20260826-ur10-four-balls-then-apple-to-basket-real-gello-15hz-v1"
+repo_id = "local/ur10-put-four-balls-then-apple-in-basket-real-gello-keypad-15hz-v1"
+collector_script = "{repo_root}/scripts/collect_ur10_gello_four_balls.py"
+manifest_name = "gello_four_balls_then_apple_keypad_manifest.json"
+binary_gripper = true
+gripper_command_mode = "binary_gello_open_fraction"
+max_dropped_camera_lag = 2
+max_dropped_camera_fraction = 0.005
+max_dropped_action_lag = 2
+max_dropped_action_fraction = 0.005

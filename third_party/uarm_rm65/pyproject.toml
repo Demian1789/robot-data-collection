@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "uarm-rm65"
+version = "0.1.0"
+description = "Safety-oriented Feetech U-Arm teleoperation for RealMan RM65"
+requires-python = ">=3.11"
+dependencies = [
+    "feetech-servo-sdk==1.0.0",
+    "numpy>=1.24",
+    "Robotic_Arm==1.1.6",
+]
+
+[project.scripts]
+uarm-rm65 = "uarm_rm65.teleop:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

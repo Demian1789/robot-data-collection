@@ -1,0 +1,10 @@
+schema_version = 1
+kind = "data_collection"
+include = ["../common/ur10-gamepad-collection.toml"]
+
+[dataset]
+profile = "gamepad-all-objects"
+root = "/mnt/sda/syr/datasets/20260706-ur10-pick-all-objects-to-basket-real-gamepad-15hz-v3"
+repo_id = "local/ur10_pi05_gamepad"
+task = "Pick up all objects on the table and place them into the basket."
+num_episodes = 50

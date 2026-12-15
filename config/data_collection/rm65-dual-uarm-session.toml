@@ -1,0 +1,72 @@
+[paths]
+lerobot_root = "/home/ZGGY/2027cvprcode/lerobot"
+uarm_root = "third_party/uarm_rm65"
+
+[recording]
+root = "/mnt/sdb/datasets/rm65-dual-uarm-session-20261102"
+repo_id = "local/rm65-dual-uarm-session-20261102"
+task = "Use both arms to complete the manipulation task."
+fps = 15
+keypad_device = "/dev/input/by-id/usb-STMicroelectronics_Keyboard_V71026_48F85F783838-event-kbd"
+episode_time_s = 0.0
+max_capture_mb = 6144
+max_camera_lag_s = 0.025
+max_action_lag_s = 0.030
+
+[control]
+joint_command_mode = "follow"
+hz = 15.0
+state_hz = 15.0
+gripper_hz = 10.0
+max_step_deg = 3.0
+limit_margin_deg = 3.0
+tracking_error_deg = 8.0
+gripper_speed_per_s = 500.0
+gripper_mapping = "binary"
+gripper_open_threshold = 0.30
+open_grippers_on_start = true
+gripper_start_timeout_s = 20.0
+trigger_release_timeout_s = 300.0
+startup_timeout_s = 20.0
+stale_after_s = 0.20
+max_pair_skew_s = 0.100
+max_state_age_s = 0.150
+max_gripper_age_s = 0.200
+initial_pose_tolerance_deg = 3.0
+auto_home = true
+home_speed_percent = 5
+home_timeout_s = 180.0
+home_tolerance_deg = 0.3
+
+[left]
+# Original follower is now .17, reached over eno2.
+leader_port = "/dev/serial/by-id/usb-1a86_USB_Single_Serial_5B91027477-if00"
+robot_ip = "127.0.0.1"
+robot_port = 19181
+joint_signs = [-1, -1, -1, -1, 1, -1]
+signs_verified = true
+initial_joints_deg = [-0.480, -78.355, 130.358, 9.309, 74.863, -116.381]
+gripper_calibrated = true
+leader_gripper_open = 3806
+leader_gripper_closed = 4231
+# Closed 0 was visually confirmed; startup verifies arrival at the device upper bound.
+robot_gripper_open = 1000
+robot_gripper_closed = 0
+
+[right]
+# Newly attached follower is .18, reached over eno2.
+leader_port = "/dev/serial/by-id/usb-1a86_USB_Single_Serial_5B91027482-if00"
+robot_ip = "127.0.0.1"
+robot_port = 19081
+joint_signs = [-1, -1, -1, -1, 1, -1]
+signs_verified = true
+initial_joints_deg = [-0.480, -78.355, 130.358, 9.309, 74.863, -116.381]
+gripper_calibrated = true
+leader_gripper_open = 760
+leader_gripper_closed = 1307
+# Closed 0 was visually confirmed; startup verifies arrival at the device upper bound.
+robot_gripper_open = 1000
+robot_gripper_closed = 0
+
+[cameras]
+# Launch this session with --no-cameras.

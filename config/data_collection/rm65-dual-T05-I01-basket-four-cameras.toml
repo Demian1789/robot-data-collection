@@ -1,0 +1,91 @@
+[paths]
+lerobot_root = "/home/ZGGY/2027cvprcode/lerobot"
+uarm_root = "third_party/uarm_rm65"
+
+[recording]
+root = "/home/lsh/openpi-pi05-arl/captures/rm65-dual-T05-I01-basket-video"
+repo_id = "local/rm65-dual-T05-I01-basket"
+task = "First use the left arm to place the plate in the basket, then use the right arm to place the cup in the basket."
+fps = 15
+camera_fps = 30
+camera_backend = "process"
+camera_auto_reconnect = false
+camera_reconnect_attempts = 1
+keypad_device = "/dev/input/by-id/usb-STMicroelectronics_Keyboard_V71026_48F85F783838-event-kbd"
+episode_time_s = 0.0
+# Four 640x480 RGB streams at 30 FPS: approximately 233 seconds raw buffer.
+max_capture_mb = 24576
+max_camera_lag_s = 0.025
+max_action_lag_s = 0.030
+# Omit only a very small number of unsynchronised ticks; never widen timestamp limits.
+max_dropped_action_frames = 3
+max_dropped_action_fraction = 0.01
+max_consecutive_dropped_frames = 2
+
+[control]
+joint_command_mode = "follow"
+hz = 50.0
+state_hz = 15.0
+gripper_hz = 10.0
+max_step_deg = 1.5
+trajectory_smoothing = true
+max_velocity_deg_s = [75, 75, 75, 75, 75, 75]
+max_acceleration_deg_s2 = [200, 200, 200, 200, 200, 200]
+max_jerk_deg_s3 = [2000, 2000, 2000, 2000, 2000, 2000]
+limit_margin_deg = 3.0
+j3_limit_margin_deg = 1.0
+tracking_error_deg = 12.0
+gripper_speed_per_s = 500.0
+gripper_mapping = "binary"
+gripper_open_threshold = 0.50
+open_grippers_on_start = true
+gripper_start_timeout_s = 20.0
+trigger_release_timeout_s = 300.0
+startup_timeout_s = 20.0
+stale_after_s = 0.20
+max_pair_skew_s = 0.100
+max_state_age_s = 0.150
+max_gripper_age_s = 0.200
+initial_pose_tolerance_deg = 3.0
+auto_home = true
+auto_reset_after_episode_end = true
+home_speed_percent = 15
+home_timeout_s = 180.0
+home_tolerance_deg = 0.3
+
+[left]
+# Original follower is now .17, reached over eno2.
+leader_port = "/dev/serial/by-id/usb-1a86_USB_Single_Serial_5B91027477-if00"
+robot_ip = "192.168.1.17"
+robot_port = 8080
+joint_signs = [-1, -1, -1, -1, 1, -1]
+signs_verified = true
+initial_joints_deg = [-0.4790000021457672, -78.3550033569336, 130.35800170898438, 9.3100004196167, 74.86299896240234, -116.37799835205078]
+gripper_calibrated = true
+leader_gripper_open = 3806
+leader_gripper_closed = 4231
+# Closed 0 was visually confirmed; startup verifies arrival at the device upper bound.
+robot_gripper_open = 1000
+robot_gripper_closed = 0
+
+[right]
+# Newly attached follower is .18, reached over eno2.
+leader_port = "/dev/serial/by-id/usb-1a86_USB_Single_Serial_5B91027482-if00"
+robot_ip = "192.168.1.18"
+robot_port = 8080
+joint_signs = [-1, -1, -1, -1, 1, -1]
+signs_verified = true
+initial_joints_deg = [-0.4790000021457672, -78.3499984741211, 130.35800170898438, 9.303999900817871, 74.85900115966797, -116.37899780273438]
+gripper_calibrated = true
+leader_gripper_open = 760
+leader_gripper_closed = 1307
+# Closed 0 was visually confirmed; startup verifies arrival at the device upper bound.
+robot_gripper_open = 1000
+robot_gripper_closed = 0
+
+[cameras]
+# User-confirmed mapping from numbered photos, 2026-11-04 19:22.
+ego = "152122078389"
+third_side = "243322071744"
+right_wrist = "250222073633"
+left_wrist = "263322079475"

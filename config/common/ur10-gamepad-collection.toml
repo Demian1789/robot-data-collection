@@ -1,0 +1,54 @@
+schema_version = 1
+kind = "common"
+
+[runtime]
+lerobot_root = "/home/syr/code/lerobot"
+managed_dataset_root = "/mnt/sda/syr/datasets"
+
+[robot]
+host = "192.168.1.50"
+gripper_ip = "192.168.1.1"
+initial_tcp_pose = [
+    0.4965617058612575,
+    -0.21394581573759364,
+    0.6232698119688392,
+    -2.098002083087124,
+    2.324574860702409,
+    -0.006031524294359959,
+]
+tcp_servo_time_s = 0.05
+reset_tcp_speed_scale = 0.05
+reset_tcp_acceleration_scale = 0.05
+reset_tcp_max_step_m = 0.025
+reset_tcp_max_step_rad = 0.25
+
+[camera]
+wrist_serial = "013222073886"
+third_serial = "243322071744"
+width = 320
+height = 240
+fps = 30
+
+[recording]
+fps = 15
+episode_time_s = 0.0
+
+[alignment]
+master_camera = "third"
+follower_camera = "wrist"
+max_camera_lag_ms = 25.0
+max_action_lag_ms = 30.0
+camera_poll_interval_ms = 2.0
+async_save_queue_size = 1
+
+[display]
+enabled = false
+ip = ""
+port = 0
+play_sounds = false
+
+[monitor]
+enabled = true
+host = "127.0.0.1"
+port = 8765
+terminal = true
